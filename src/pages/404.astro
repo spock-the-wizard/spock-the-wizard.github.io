@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+
+<Base title="Not found">
+  <SiteHeader />
+  <main id="main" class="wrap narrow page">
+    <h1>Nothing here.</h1>
+    <p>This page doesn't exist (or it moved when the site left Notion). <a href="/">Go home</a>.</p>
+  </main>
+</Base>
+
+<style>
+  .page { padding: 120px 24px; }
+  h1 { font-family: var(--serif); font-size: 44px; font-weight: 600; margin-bottom: 12px; }
+</style>

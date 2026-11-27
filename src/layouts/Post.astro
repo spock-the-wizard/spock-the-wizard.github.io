@@ -1,0 +1,60 @@
+---
+import 'katex/dist/katex.min.css';
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+const { title, date, updated, tags, lang, section } = post.data;
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const back = section === 'life' ? { href: '/life/', label: 'Life' } : { href: '/blog/', label: 'Blog' };
+---
+
+<Base title={title}>
+  <SiteHeader />
+  <main id="main" class="wrap post-wrap">
+    <article lang={lang}>
+      <a class="back" href={back.href} lang="en">← {back.label}</a>
+      <h1>{title}</h1>
+      <p class="meta" lang="en">
+        <time datetime={date.toISOString()}>{fmt(date)}</time>
+        {updated && <> · updated {fmt(updated)}</>}
+        {tags.length > 0 && <> · {tags.join(', ')}</>}
+      </p>
+      <div class="prose">
+        <slot />
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .post-wrap { max-width: 760px; padding-top: 48px; }
+  .back { font-size: 14px; font-weight: 500; }
+  h1 { margin-top: 20px; font-family: var(--serif); font-size: clamp(30px, 4vw, 42px); font-weight: 600; letter-spacing: -0.01em; }
+  article:lang(ko) h1 { font-family: 'Pretendard Variable', var(--sans); font-weight: 700; letter-spacing: -0.02em; }
+  .meta { margin: 12px 0 40px; font-size: 14px; color: var(--muted); }
+
+  .prose { font-size: 17px; line-height: 1.75; }
+  .prose :global(h2), .prose :global(h3) { margin: 2em 0 0.6em; font-weight: 650; letter-spacing: -0.01em; }
+  .prose :global(h2) { font-size: 1.45em; }
+  .prose :global(h3) { font-size: 1.2em; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 1.1em; }
+  .prose :global(li) { margin: 0.25em 0; }
+  .prose :global(img) { margin: 1.5em auto 0.5em; border-radius: 8px; background: #fff; }
+  .prose :global(.caption) { margin-top: 0; font-size: 14px; line-height: 1.55; color: var(--muted); text-align: center; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+  .prose :global(blockquote) { margin: 1.5em 0; padding: 0 0 0 1em; border-left: 3px solid var(--line); color: var(--text-2); }
+  .prose :global(.callout) { display: block; margin: 1.5em 0; padding: 16px 20px; background: var(--tile); border-radius: var(--radius); }
+  .prose :global(.callout > :last-child) { margin-bottom: 0; }
+  .prose :global(:not(pre) > code) { font-size: 0.88em; padding: 0.1em 0.35em; background: var(--tile); border-radius: 4px; }
+  .prose :global(pre) { padding: 16px 20px; border-radius: 10px; overflow-x: auto; font-size: 14px; line-height: 1.6; border: 1px solid var(--line); }
+  .prose :global(.katex-display) { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .prose :global(table) { border-collapse: collapse; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { border: 1px solid var(--line); padding: 6px 10px; }
+</style>

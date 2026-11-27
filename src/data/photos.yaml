@@ -1,0 +1,60 @@
+# OPTIONAL. Every image in src/assets/life/bakes/ and src/assets/life/cartoons/ appears on the
+# Life page automatically, whether or not it is listed here.
+#
+# Fields (all optional):
+#   title:        shown when you hover over the photo
+#   description:  shown under the title on hover; a line or two about the bake
+#   alt:          invisible description for screen readers and search engines
+#                 (falls back to the title if missing)
+#   featured:     true to show the photo in the homepage "Off the clock" strip (up to 4)
+#   hidden:       true to keep the photo off the site without deleting the file
+#
+# Example with everything:
+#   img-1234.jpg:
+#     title: Sourdough, attempt #3
+#     description: Finally got an ear. 78% hydration, cold-proofed overnight.
+#     alt: Round sourdough loaf with a tall ear
+#     featured: true
+
+bakes:
+  img-6964.jpg: { title: Bear cookies, description: Maple Cinnamon cookies, alt: Bear-face cookies cooling on a wire rack, featured: true }
+  img-7025.jpg: { title: Egg scones, description: Some egg scones chilling on a cooling rack, alt: Egg scones on a cooling rack, featured: true }
+  img-7202.jpg: { title: Starwberry mugwort cake, alt: Pale green frosted cake topped with strawberries, featured: true }
+  img-4108.jpg: { title: Strawberry cake, alt: Strawberry layer cake tied with a blue ribbon, featured: true }
+  img-1766.jpg: { title: Halloween cookies, alt: Halloween ghost cookies and cupcakes }
+  img-1851.jpg: { title: Madeleines, alt: Madeleines and small cakes next to an orange pot }
+  img-3651.jpg: { title: Stollen, alt: Bags of stollen }
+  img-4748.jpg: { title: Cream cheese bundt cake, alt: Sliced bundt cake on a plate }
+  img-5248.jpg: { title: Levain cookies, alt: Stacked chunky Levain-style cookies }
+  img-6280.jpg: { title: Tiramisu cups, alt: Tiramisu cups topped with strawberries }
+  img-6377-2.jpg: { title: Basque cheesecake, alt: Basque burnt cheesecake on a blue-rimmed plate }
+  img-6906.jpg: { title: Cherry blossom & strawberry cookies, alt: Pink cherry blossom and strawberry cookies on a rack }
+  img-7113.jpg: { title: Tiramisu brownie, alt: A slice of tiramisu brownie }
+  img-7419.jpg: { title: Mascarpone Milk bread, alt: Two sliced loaves of mascarpone milk bread }
+  img-7569.jpg: { title: Onion focaccia, alt: Pieces of onion focaccia on a wooden board }
+  img-7576.jpg: { title: Chocolate banana bread, alt: Chocolate banana bread cut in half }
+  # added 2026-11-28; titles are guesses, please check
+  img-5041.jpg: { title: Butter ring cookies, alt: Plain and chocolate piped ring cookies arranged on a plate }
+  img-5105.jpg: { title: Canelés, alt: Canelés on a cooling rack }
+  img-5192.jpg: { title: Mini cream puffs, description: I tried recreating the Korean snack "Homerun-ball", alt: Choux cream puffs on a white tray }
+  img-5375.jpg: { title: Futomaki, alt: Sliced futomaki on a blue-patterned plate, hidden: true }
+  img-5426.jpg: { title: Maron pastries, alt: Iced marron pastries on a cooling rack }
+  img-5470.jpg: { title: Spooky skull cakes, alt: Skull-shaped mini cakes on a cooling rack }
+
+# One entry per comic folder (src/assets/life/cartoons/<folder>/). The order here is the order on the page.
+cartoons:
+  back-from-a-trip:
+    title: Back from a trip  # working title, rename me
+    description: Came home from a business trip to a pile of packages.
+  us-west-1:
+    title: 여행기록 · 미국서부 1편
+    description: Travel log, US West, part 1.
+  aachen-liege-brussels:
+    title: Aachen · Liège · Brussels
+    description: What I ate in Germany and Belgium, drawn as characters.
+  mexican-restaurant:
+    title: 멕시칸 식당에서 있었던 일
+    description: What happened at a Mexican restaurant.
+  croissant-burn:
+    title: 크루아상 화상  # working title, rename me
+    description: I burned myself making croissants.

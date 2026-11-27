@@ -1,0 +1,43 @@
+---
+// Caps its content at `max` px and scrolls inside. The bottom edge fades out until you reach the end.
+interface Props {
+  max: number;
+  label: string; // names the scrollable area for screen readers
+}
+const { max, label } = Astro.props;
+---
+
+<div class="scrollbox" data-scrollbox role="region" aria-label={label} tabindex="0" style={`--max: ${max}px`}>
+  <slot />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-scrollbox]').forEach((el) => {
+    const update = () => {
+      const scrollable = el.scrollHeight > el.clientHeight + 1;
+      el.classList.toggle('fade-bottom', scrollable && el.scrollTop + el.clientHeight < el.scrollHeight - 4);
+      el.classList.toggle('fade-top', scrollable && el.scrollTop > 4);
+      // nothing to scroll: don't put an extra stop in the tab order
+      el.tabIndex = scrollable ? 0 : -1;
+    };
+    el.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(el.firstElementChild ?? el);
+    update();
+  });
+</script>
+
+<style>
+  .scrollbox {
+    max-height: var(--max); overflow-y: auto; overscroll-behavior: contain;
+    padding-right: 6px; margin-right: -6px; /* room for the scrollbar */
+    scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+    --top: 0px; --bottom: 0px;
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--top), #000 calc(100% - var(--bottom)), transparent);
+    transition: --top 0.2s, --bottom 0.2s;
+  }
+  .scrollbox.fade-top { --top: 48px; }
+  .scrollbox.fade-bottom { --bottom: 72px; }
+  .scrollbox:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
+  @property --top { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @property --bottom { syntax: '<length>'; inherits: false; initial-value: 0px; }
+</style>

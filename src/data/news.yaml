@@ -1,0 +1,34 @@
+# Newest first. TODO: add months, e.g. date: "2026-02"
+- id: structuregs-eccv26
+  date: "2026"
+  text: StructureGS accepted to ECCV 2026.
+
+- id: camsplat-pg26
+  date: "2026"
+  text: Camera Splatting accepted to Pacific Graphics 2026.
+
+- id: garment-eg26
+  date: "2026"
+  text: Our garment fold rendering paper was accepted to Eurographics 2026.
+  link: https://spock-the-wizard.github.io/garment-fold-rendering/
+
+- id: ltc-ir-pg25
+  date: "2025"
+  text: LTC-IR published in Computer Graphics Forum (Pacific Graphics 2025).
+  link: https://doi.org/10.1111/cgf.70262
+  linkLabel: Paper
+
+- id: elevate3d-sig25
+  date: "2025"
+  text: Elevating 3D Models accepted to SIGGRAPH 2025.
+  link: https://cg.postech.ac.kr/research/Elevate3D/
+
+- id: pg24
+  date: "2024"
+  text: Two papers accepted to Pacific Graphics 2024, including our work on inverse rendering of translucent objects.
+  link: https://spock-the-wizard.github.io/shape-adaptive-IR/
+
+- id: toonify3d-sig24
+  date: "2024"
+  text: Toonify3D accepted to SIGGRAPH 2024.
+  link: https://wonjongg.me/Toonify3D_pages/

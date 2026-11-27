@@ -1,0 +1,60 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+  variant?: 'cards' | 'rows';
+}
+const { posts, variant = 'rows' } = Astro.props;
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const url = (p: CollectionEntry<'posts'>) => `/${p.data.section === 'life' ? 'life' : 'blog'}/${p.id}/`;
+---
+
+{variant === 'cards' ? (
+  <ul class="cards">
+    {posts.map((p) => (
+      <li>
+        <a class="card" href={url(p)}>
+          <span class="meta">
+            {fmt(p.data.date)}{p.data.tags[0] && ` · ${p.data.tags[0]}`}
+            {p.data.lang === 'ko' && <span class="lang" title="Written in Korean">한국어</span>}
+          </span>
+          <span class="title" lang={p.data.lang}>{p.data.title}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <ul class="rows">
+    {posts.map((p) => (
+      <li>
+        <a class="row" href={url(p)}>
+          <span class="date">{fmt(p.data.date)}</span>
+          <span class="title" lang={p.data.lang}>{p.data.title}</span>
+          <span class="tags">
+            {p.data.tags.join(' · ')}
+            {p.data.lang === 'ko' && <span class="lang" title="Written in Korean">한국어</span>}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  ul { list-style: none; margin: 0; padding: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card {
+    display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 20px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text);
+  }
+  .card:hover { text-decoration: none; border-color: var(--accent); }
+  .card .title { font-size: 17px; font-weight: 600; line-height: 1.4; }
+  .meta, .date, .tags { font-size: 13.5px; color: var(--muted); }
+  .lang { margin-left: 8px; font-size: 11.5px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; }
+  .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 24px; padding: 12px 0; border-top: 1px solid var(--line); color: var(--text); }
+  .row:hover { text-decoration: none; }
+  .row:hover .title { color: var(--accent); }
+  .row .date { flex: 0 0 110px; }
+  .row .title { flex: 1 1 320px; font-size: 16px; font-weight: 500; }
+</style>

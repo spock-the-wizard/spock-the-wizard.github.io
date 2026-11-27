@@ -1,0 +1,69 @@
+---
+// Masonry photo grid with a hover overlay (title + description); click opens the full-screen viewer.
+import { Image } from 'astro:assets';
+import Viewer from './Viewer.astro';
+import type { Photo } from '../lib/gallery';
+
+interface Props {
+  photos: Photo[];
+  id: string; // unique per page, links the grid to its viewer
+}
+const { photos, id } = Astro.props;
+---
+
+<ul class="gallery">
+  {photos.map((p, i) => (
+    <li>
+      <figure class="photo">
+        <button type="button" class="open" data-gallery={id} data-index={i} aria-label={`Enlarge photo: ${p.title ?? p.alt}`}>
+          <Image src={p.src} alt={p.alt} widths={[400, 800]} sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 280px" />
+        </button>
+        {(p.title || p.description) && (
+          <figcaption aria-hidden="true">
+            {p.title && <span class="photo-title">{p.title}</span>}
+            {p.description && <span class="photo-desc">{p.description}</span>}
+          </figcaption>
+        )}
+      </figure>
+    </li>
+  ))}
+</ul>
+
+<Viewer id={id} photos={photos} />
+
+<style>
+  .gallery { list-style: none; margin: 0; padding: 0; columns: 4 220px; column-gap: 12px; }
+  .gallery li { break-inside: avoid; margin-bottom: 12px; }
+
+  .photo { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; }
+  .open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .open:focus-visible { outline: none; } /* the white frame shows focus */
+  .open img { width: 100%; }
+
+  /* white frame on the cell under the cursor (drawn above the photo, below the caption) */
+  .photo::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: inset 0 0 0 3px #fff; opacity: 0; transition: opacity 0.2s ease;
+  }
+  .photo:hover::after, .photo:focus-within::after { opacity: 1; }
+
+  /* hover / keyboard-focus overlay */
+  .photo figcaption {
+    position: absolute; inset: auto 0 0 0; pointer-events: none;
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 48px 16px 14px;
+    background: linear-gradient(to top, rgb(20 16 12 / 0.82), rgb(20 16 12 / 0.45) 60%, transparent);
+    color: #fff;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .photo:hover figcaption, .photo:focus-within figcaption { opacity: 1; transform: none; }
+  .photo-title { font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.25; }
+  .photo-desc { font-family: var(--sans); font-size: 14px; font-weight: 400; line-height: 1.45; color: rgb(255 255 255 / 0.88); }
+  @media (hover: none) {
+    .photo figcaption { opacity: 1; transform: none; padding-top: 32px; }
+    .photo .photo-desc { display: none; } /* full description is in the enlarged view */
+  }
+
+  @media (prefers-reduced-motion: reduce) { .photo figcaption, .photo::after { transition: none; } }
+</style>

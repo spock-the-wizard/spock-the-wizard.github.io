@@ -1,0 +1,20 @@
+---
+import { site } from '../site';
+const { links } = site;
+const items = [
+  { href: links.email, label: 'Email' },
+  { href: links.scholar, label: 'Google Scholar' },
+  { href: links.github, label: 'GitHub' },
+  { href: links.linkedin, label: 'LinkedIn' },
+  { href: links.cv, label: 'CV' },
+].filter((i) => i.href);
+---
+
+<ul class="contact">
+  {items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+</ul>
+
+<style>
+  .contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; font-weight: 500; }
+  .contact a { display: inline-block; padding: 6px 0; }
+</style>

@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+interface Props { limit?: number }
+const { limit = 6 } = Astro.props;
+const news = (await getCollection('news')).sort((a, b) => a.data.order - b.data.order).slice(0, limit);
+---
+
+<ul class="news">
+  {news.map(({ data }) => (
+    <li>
+      <span class="date">{data.date}</span>
+      <span>
+        {data.text}
+        {data.link && <> <a href={data.link}>{data.linkLabel}</a></>}
+      </span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { display: flex; gap: 24px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .date { flex: 0 0 64px; color: var(--muted); font-variant-numeric: tabular-nums; }
+</style>

@@ -1,0 +1,89 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --tile: #f1ebe2;
+  --text: #2b2622;
+  --text-2: #4a423b;
+  --muted: #6b625a;
+  --line: #e4dcd0;
+  --accent: #8e3b2c;
+  --accent-hover: #5e2219;
+  --pill-bg: #f3e3dc;
+  --serif: 'Fraunces Variable', Georgia, 'Pretendard Variable', serif;
+  --sans: 'Inter Variable', 'Pretendard Variable', system-ui, -apple-system, sans-serif;
+  --wrap: 1120px;
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1714;
+    --surface: #221e1a;
+    --tile: #2a2520;
+    --text: #ede6dc;
+    --text-2: #cfc6ba;
+    --muted: #a39888;
+    --line: #3a332c;
+    --accent: #e39a82;
+    --accent-hover: #f2b9a6;
+    --pill-bg: #3a2a24;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(ko) { word-break: keep-all; }
+
+img, video { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 880px; }
+
+.section { padding-top: 72px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
+.section-title { font-family: var(--serif); font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.section-link { font-size: 15px; font-weight: 500; }
+
+.muted { color: var(--muted); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip:focus {
+  position: fixed; top: 8px; left: 8px; z-index: 100;
+  width: auto; height: auto; margin: 0; clip: auto; white-space: normal;
+  padding: 8px 14px; background: var(--surface); border-radius: 8px;
+}
+
+/* Shiki dual theme */
+@media (prefers-color-scheme: dark) {
+  .astro-code, .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}

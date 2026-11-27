@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import PostList from '../../components/PostList.astro';
+import Footer from '../../components/Footer.astro';
+import { bakes as getBakes, comics as getComics } from '../../lib/gallery';
+import { getPosts } from '../../lib/posts';
+import { site } from '../../site';
+import PhotoGallery from '../../components/PhotoGallery.astro';
+import ComicGallery from '../../components/ComicGallery.astro';
+import ScrollBox from '../../components/ScrollBox.astro';
+
+const bakes = getBakes();
+const cartoons = getComics();
+const notes = await getPosts('life');
+---
+
+<Base title="Life" description="Baking, kitchen experiments and bear.json cartoons.">
+  <SiteHeader />
+  <main id="main" class="wrap page">
+    <header class="head">
+      <h1>Off the clock</h1>
+      <p class="lede">
+        When I'm not rendering fabric, I'm usually baking, and sometimes running small experiments on
+        what I bake. I also draw cartoons on Instagram as <a href={site.links.instagram}>bear.json</a>.
+      </p>
+      {(cartoons.length > 0 || notes.length > 0) && (
+        <nav class="jump" aria-label="On this page">
+          <a href="#bakes">Bakes</a>
+          {cartoons.length > 0 && <a href="#cartoons">Cartoons</a>}
+          {notes.length > 0 && <a href="#notes">Notes</a>}
+        </nav>
+      )}
+    </header>
+
+    <section aria-labelledby="bakes">
+      <h2 id="bakes">Bakes</h2>
+      <ScrollBox max={760} label="Bakes gallery">
+        <PhotoGallery photos={bakes} id="bakes" />
+      </ScrollBox>
+    </section>
+
+
+    {cartoons.length > 0 && (
+      <section aria-labelledby="cartoons">
+        <h2 id="cartoons">Cartoons</h2>
+        <p class="sub">From <a href={site.links.instagram}>@bear.json</a>.</p>
+        <ScrollBox max={420} label="Comics">
+          <ComicGallery comics={cartoons} />
+        </ScrollBox>
+      </section>
+    )}
+
+    {notes.length > 0 && (
+      <section class="posts" aria-labelledby="notes">
+        <h2 id="notes">Notes</h2>
+        <p class="sub">Recipes, kitchen experiments and other things worth writing down.</p>
+        <PostList posts={notes} />
+      </section>
+    )}
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .page { padding-top: 64px; }
+  .head { max-width: 680px; margin-bottom: 24px; }
+  h1 { font-family: var(--serif); font-size: 44px; font-weight: 600; }
+  .lede { margin: 12px 0 0; color: var(--text-2); font-size: 17px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 16px; font-size: 15px; font-weight: 500; }
+  .jump a { padding: 6px 0; }
+  section { margin-top: 56px; }
+  h2 { font-family: var(--serif); font-size: 28px; font-weight: 600; margin-bottom: 16px; scroll-margin-top: 80px; }
+  .sub { margin: -8px 0 16px; color: var(--muted); }
+  .posts { max-width: 880px; }
+</style>

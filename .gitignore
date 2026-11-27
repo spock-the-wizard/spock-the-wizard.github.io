@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+# Raw Notion export + CV with phone number: never publish
+sources/
+.DS_Store
+
+# Photo inbox for npm run photos (originals, may contain location data)
+inbox/
+
+# Private drafts: still previewable with `npm run dev`, but kept out of the public repo
+src/content/posts/sweet-pumpkin-gnocchi/

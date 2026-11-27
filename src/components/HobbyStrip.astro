@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { featuredBakes } from '../lib/gallery';
+const photos = featuredBakes(4);
+---
+
+<ul class="strip">
+  {photos.map((p) => (
+    <li>
+      <a href="/life/">
+        <Image src={p.src} alt={p.alt} widths={[300, 600]} sizes="(max-width: 600px) 50vw, 270px" />
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .strip a { display: block; border-radius: var(--radius); overflow: hidden; }
+  .strip img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.3s ease; }
+  .strip a:hover img { transform: scale(1.03); }
+  @media (max-width: 600px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .strip img { transition: none; } }
+</style>

@@ -1,0 +1,159 @@
+---
+// Full-screen photo viewer. Any <button data-gallery={id} data-index={n}> on the page opens it at photo n.
+// Arrow keys / swipe move between photos, Esc or a click on the dark area closes it.
+import { getImage } from 'astro:assets';
+import type { Photo } from '../lib/gallery';
+
+interface Props {
+  id: string;
+  photos: Photo[];
+}
+const { id, photos } = Astro.props;
+
+// Large versions (max 1600px wide), made at build time
+const slides = await Promise.all(
+  photos.map(async (p) => {
+    const w = Math.min(1600, p.src.width);
+    const img = await getImage({ src: p.src, width: w, format: 'webp' });
+    return {
+      src: img.src,
+      w,
+      h: Math.round((p.src.height * w) / p.src.width),
+      alt: p.alt,
+      title: p.title ?? '',
+      description: p.description ?? '',
+    };
+  }),
+);
+// Safe to inline inside <script>: no "<" can close the tag early
+const json = JSON.stringify(slides).replace(/</g, '\\u003c');
+---
+
+<dialog class="viewer" data-viewer={id} aria-label="Photo viewer">
+  <div class="stage">
+    <img class="v-img" alt="" />
+    <div class="v-caption">
+      <span class="v-title"></span>
+      <span class="v-desc"></span>
+      <span class="v-count"></span>
+    </div>
+  </div>
+  <button type="button" class="v-btn v-close" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+  </button>
+  {slides.length > 1 && (
+    <>
+      <button type="button" class="v-btn v-prev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </button>
+      <button type="button" class="v-btn v-next" aria-label="Next">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </>
+  )}
+  <script type="application/json" class="v-data" is:inline set:html={json} />
+</dialog>
+
+<script>
+  type Slide = { src: string; w: number; h: number; alt: string; title: string; description: string };
+
+  document.querySelectorAll<HTMLDialogElement>('dialog[data-viewer]').forEach((dlg) => {
+    const id = dlg.dataset.viewer!;
+    const data: Slide[] = JSON.parse(dlg.querySelector('.v-data')!.textContent || '[]');
+    const img = dlg.querySelector<HTMLImageElement>('.v-img')!;
+    const title = dlg.querySelector<HTMLElement>('.v-title')!;
+    const desc = dlg.querySelector<HTMLElement>('.v-desc')!;
+    const count = dlg.querySelector<HTMLElement>('.v-count')!;
+    const stage = dlg.querySelector<HTMLElement>('.stage')!;
+    let index = 0;
+    let opener: HTMLElement | null = null;
+
+    const show = (n: number) => {
+      index = (n + data.length) % data.length;
+      const p = data[index];
+      img.src = p.src;
+      img.width = p.w;
+      img.height = p.h;
+      img.alt = p.alt;
+      title.textContent = p.title;
+      desc.textContent = p.description;
+      title.hidden = !p.title;
+      desc.hidden = !p.description;
+      count.textContent = data.length > 1 ? `${index + 1} / ${data.length}` : '';
+      // warm up the neighbours so moving through feels instant
+      if (data.length > 1) [index - 1, index + 1].forEach((k) => (new Image().src = data[(k + data.length) % data.length].src));
+    };
+
+    document.querySelectorAll<HTMLButtonElement>(`button[data-gallery="${id}"]`).forEach((btn) =>
+      btn.addEventListener('click', () => {
+        opener = btn;
+        show(Number(btn.dataset.index ?? 0));
+        dlg.showModal();
+      }),
+    );
+
+    dlg.querySelector('.v-close')!.addEventListener('click', () => dlg.close());
+    dlg.querySelector('.v-prev')?.addEventListener('click', () => show(index - 1));
+    dlg.querySelector('.v-next')?.addEventListener('click', () => show(index + 1));
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg || e.target === stage) dlg.close();
+    });
+    dlg.addEventListener('close', () => opener?.focus());
+
+    let x0: number | null = null;
+    dlg.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    dlg.addEventListener('touchend', (e) => {
+      if (x0 === null || data.length < 2) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  });
+</script>
+
+<style>
+  .viewer {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0;
+    background: rgb(14 11 9 / 0.94); color: #fff;
+  }
+  .viewer::backdrop { background: transparent; }
+  .viewer[open] { animation: fade 0.2s ease; }
+  .stage {
+    height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; padding: 64px 72px 32px;
+  }
+  .v-img {
+    max-width: min(100%, 1400px); max-height: calc(100dvh - 190px);
+    width: auto; height: auto; object-fit: contain; border-radius: 8px;
+  }
+  .v-caption { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; max-width: 640px; min-height: 84px; text-align: center; }
+  .v-title { font-family: var(--serif); font-size: 21px; font-weight: 600; }
+  .v-desc { font-size: 15px; font-weight: 400; line-height: 1.5; color: rgb(255 255 255 / 0.85); }
+  .v-count { margin-top: 4px; font-size: 13px; color: rgb(255 255 255 / 0.6); font-variant-numeric: tabular-nums; }
+
+  .v-btn {
+    position: absolute; width: 48px; height: 48px; border-radius: 50%;
+    display: grid; place-items: center; padding: 0; border: 0; cursor: pointer;
+    background: rgb(255 255 255 / 0.1); color: #fff;
+  }
+  .v-btn:hover { background: rgb(255 255 255 / 0.2); }
+  .v-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .v-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .v-close { top: 16px; right: 16px; }
+  .v-prev, .v-next { top: 50%; transform: translateY(-50%); }
+  .v-prev { left: 16px; }
+  .v-next { right: 16px; }
+
+  @media (max-width: 600px) {
+    .stage { padding: 64px 12px 24px; }
+    .v-prev, .v-next { top: auto; bottom: 16px; transform: none; }
+  }
+  @keyframes fade { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .viewer[open] { animation: none; } }
+  :global(body:has(dialog[open])) { overflow: hidden; }
+</style>

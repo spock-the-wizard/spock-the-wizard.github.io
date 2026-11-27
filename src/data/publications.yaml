@@ -1,0 +1,73 @@
+# Newest first. Source of truth: CV (Nov 2026).
+# Under-review papers live in sources/under-review-papers.yaml (never committed) until accepted.
+# `hidden: true` keeps an entry off the site.
+
+- id: structuregs
+  title: "StructureGS: Structure-aware Gaussian Splatting for Articulated Object Reconstruction"
+  authors: [Gahye Lee, Gyoonseo Kim, Wonjong Jang, Jooeun Son, Seungyong Lee]
+  venue: ECCV 2026
+  teaser: structuregs.jpg
+  links:
+    project: https://waldstein94.github.io/StructureGS/
+    arxiv: https://arxiv.org/abs/2607.26889
+
+- id: camera-splatting
+  title: Camera Splatting for Continuous View Optimization
+  authors: [Gahye Lee, Hyomin Kim, Gwangjin Ju, Jooeun Son, Hyejeong Yoon, Seungyong Lee]
+  venue: Computer Graphics Forum (Proc. Pacific Graphics 2026)
+  teaser: camera-splatting.jpg
+  links:
+    arxiv: https://arxiv.org/abs/2509.15677
+
+- id: garment-fold-rendering
+  title: Neural Local Inter-reflection Modeling for Garment Fold Rendering
+  authors: [Jooeun Son, Nuri Ryu, Gyoonseo Kim, Joo Ho Lee, Seungyong Lee]
+  venue: Computer Graphics Forum (Proc. Eurographics 2026)
+  teaser: garment-fold-grid.jpg
+  links:
+    project: https://spock-the-wizard.github.io/garment-fold-rendering/
+    paper: https://doi.org/10.1111/cgf.70348
+
+- id: ltc-ir
+  title: "LTC-IR: Multiview Edge-Aware Inverse Rendering with Linearly Transformed Cosines"
+  authors: [Dabeen Park, Junsuh Park, Jooeun Son, Seungyong Lee, Joo Ho Lee]
+  venue: Computer Graphics Forum (Proc. Pacific Graphics 2025)
+  teaser: ltc-ir.jpg  # from the supplementary (Fig. 2); swap for the paper's Fig. 1 if you have it
+  links:
+    paper: https://doi.org/10.1111/cgf.70262
+
+- id: elevate3d
+  title: "Elevating 3D Models: High-Quality Texture and Geometry Refinement from a Low-Quality Model"
+  authors: [Nuri Ryu, Jiyun Won, Jooeun Son, Minsu Gong, Joo-Haeng Lee, Sunghyun Cho]
+  venue: SIGGRAPH 2025 (Conference Papers)
+  teaser: elevate3d.jpg
+  links:
+    project: https://cg.postech.ac.kr/research/Elevate3D/
+    arxiv: https://arxiv.org/abs/2507.11465
+
+- id: shape-adaptive-ir
+  title: Inverse Rendering of Translucent Objects with Shape-Adaptive Importance Sampling
+  authors: [Jooeun Son, Yucheol Jung, Kyungmin Lee, Joo Ho Lee, Seungyong Lee]
+  venue: Pacific Graphics 2024 (Conference Track)
+  teaser: shape-adaptive-ir.jpg
+  links:
+    project: https://spock-the-wizard.github.io/shape-adaptive-IR/
+    paper: https://spock-the-wizard.github.io/shape-adaptive-IR/static/pdfs/paper.pdf
+    code: https://github.com/spock-the-wizard/shapeAdaptiveIR
+
+- id: nerf-editing
+  title: High-Quality Geometry and Texture Editing of Neural Radiance Field
+  authors: [Soongjin Kim, Jooeun Son, Gwangjin Ju, Joo Ho Lee, Seungyong Lee]
+  venue: Pacific Graphics 2024 (Conference Track)
+  teaser: nerf-editing.jpg
+  links:
+    paper: https://diglib.eg.org/server/api/core/bitstreams/ef3e808c-630a-4e3c-b257-d03577925954/content
+
+- id: toonify3d
+  title: "Toonify3D: StyleGAN-based 3D Stylized Face Generator"
+  authors: [Wonjong Jang, Yucheol Jung, Hyomin Kim, Gwangjin Ju, Chaewon Son, Jooeun Son, Seungyong Lee]
+  venue: SIGGRAPH 2024 (Conference Papers)
+  teaser: toonify3d.jpg
+  links:
+    project: https://wonjongg.me/Toonify3D_pages/
+    paper: https://doi.org/10.1145/3641519.3657480

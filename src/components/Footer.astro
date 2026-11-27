@@ -1,0 +1,19 @@
+---
+import { site } from '../site';
+const year = new Date().getFullYear();
+---
+
+<footer class="wrap footer">
+  <span>© {year} {site.name}</span>
+  <span>
+    <a href={site.links.github}>GitHub</a> · <a href={site.links.instagram}>Instagram</a>
+  </span>
+</footer>
+
+<style>
+  .footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    margin-top: 80px; padding-top: 24px; padding-bottom: 48px;
+    border-top: 1px solid var(--line); font-size: 14px; color: var(--muted);
+  }
+</style>

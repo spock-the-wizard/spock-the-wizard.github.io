@@ -1,0 +1,81 @@
+---
+// Layout A: top nav + hero
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Bio from '../components/Bio.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import News from '../components/News.astro';
+import Publications from '../components/Publications.astro';
+import PostList from '../components/PostList.astro';
+import HobbyStrip from '../components/HobbyStrip.astro';
+import Footer from '../components/Footer.astro';
+import hero from '../assets/hero-dress.jpg';
+import { site } from '../site';
+import { getPosts } from '../lib/posts';
+
+const posts = (await getPosts('research')).slice(0, 3);
+---
+
+<Base>
+  <SiteHeader />
+  <main id="main">
+    <section class="wrap hero">
+      <div class="hero-text">
+        <p class="eyebrow">{site.role}</p>
+        <h1>{site.tagline}</h1>
+        <Bio />
+        <ContactLinks />
+      </div>
+      <figure class="hero-figure">
+        <Image src={hero} alt="Rendered dress with fine fabric folds in a sunlit forest" widths={[480, 960]} sizes="(max-width: 860px) 100vw, 440px" loading="eager" />
+        <figcaption>
+          Garment fold rendering, <a href="https://spock-the-wizard.github.io/garment-fold-rendering/">Eurographics 2026</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap section" aria-labelledby="news">
+      <div class="section-head"><h2 class="section-title" id="news">News</h2></div>
+      <News />
+    </section>
+
+    <section class="wrap section" aria-labelledby="research">
+      <div class="section-head"><h2 class="section-title" id="research">Publications</h2></div>
+      <Publications variant="pills" />
+    </section>
+
+    <section class="wrap section" aria-labelledby="writing">
+      <div class="section-head">
+        <h2 class="section-title" id="writing">Recent writing</h2>
+        <a class="section-link" href="/blog/">All posts</a>
+      </div>
+      <PostList posts={posts} variant="cards" />
+    </section>
+
+    <section class="wrap section" aria-labelledby="life">
+      <div class="section-head">
+        <h2 class="section-title" id="life">Off the clock</h2>
+        <a class="section-link" href="/life/">More on the Life page</a>
+      </div>
+      <p class="life-intro">
+        I bake, take a lot of food photos, and draw cartoons on Instagram as
+        <a href={site.links.instagram}>bear.json</a>.
+      </p>
+      <HobbyStrip />
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; padding-top: 64px; }
+  .hero-text { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .eyebrow { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); }
+  h1 { font-family: var(--serif); font-size: clamp(36px, 5vw, 56px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.08; }
+  .hero-figure { flex: 0 1 440px; margin: 0; }
+  .hero-figure img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+  figcaption { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+  .life-intro { margin: -4px 0 20px; color: var(--text-2); }
+  @media (max-width: 860px) { .hero-figure { flex-basis: 100%; } }
+</style>

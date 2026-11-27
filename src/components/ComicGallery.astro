@@ -1,0 +1,50 @@
+---
+// One card per comic (cover = first panel). Clicking opens the viewer at panel 1; swipe/arrow through in order.
+import { Image } from 'astro:assets';
+import Viewer from './Viewer.astro';
+import type { Comic } from '../lib/gallery';
+
+interface Props {
+  comics: Comic[];
+}
+const { comics } = Astro.props;
+---
+
+<ul class="comics">
+  {comics.map((c) => (
+    <li>
+      <button type="button" class="card" data-gallery={`comic-${c.slug}`} data-index="0" aria-label={`Read comic: ${c.title}`}>
+        <span class="cover">
+          <Image src={c.panels[0].src} alt="" widths={[360, 720]} sizes="(max-width: 600px) 50vw, 240px" />
+          {c.panels.length > 1 && <span class="count">{c.panels.length} panels</span>}
+        </span>
+        <span class="title">{c.title}</span>
+        {c.description && <span class="desc">{c.description}</span>}
+      </button>
+      <Viewer
+        id={`comic-${c.slug}`}
+        photos={c.panels.map((p, i) => ({ ...p, title: i === 0 ? c.title : '', description: i === 0 ? c.description : '' }))}
+      />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .comics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 16px; }
+  .card {
+    display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 0;
+    border: 0; background: none; color: var(--text); text-align: left; font: inherit; cursor: pointer;
+  }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
+  .cover { position: relative; display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  .cover img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.3s ease; }
+  .card:hover .cover img { transform: scale(1.03); }
+  .count {
+    position: absolute; right: 10px; bottom: 10px; padding: 3px 10px; border-radius: 999px;
+    background: rgb(20 16 12 / 0.75); color: #fff; font-size: 12.5px; font-weight: 500;
+  }
+  .title { margin-top: 6px; font-weight: 600; font-size: 16.5px; }
+  .desc { font-size: 14.5px; color: var(--muted); }
+  @media (max-width: 600px) { .comics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .cover img { transition: none; } }
+</style>

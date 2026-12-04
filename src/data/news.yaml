@@ -1,4 +1,8 @@
 # Newest first. TODO: add months, e.g. date: "2026-02"
+- id: drsd-3dv27
+  date: "2026-12"
+  text: Denoise-Rectified Score Distillation (DRSD) accepted to 3DV 2027.
+
 - id: structuregs-eccv26
   date: "2026"
   text: StructureGS accepted to ECCV 2026.

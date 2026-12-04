@@ -2,6 +2,11 @@
 # Under-review papers live in sources/under-review-papers.yaml (never committed) until accepted.
 # `hidden: true` keeps an entry off the site.
 
+- id: drsd
+  title: Denoise-Rectified Score Distillation for Efficient, High-Quality Visual Synthesis
+  authors: [Nuri Ryu, Jooeun Son, Sunghyun Cho]
+  venue: 3DV 2027
+
 - id: structuregs
   title: "StructureGS: Structure-aware Gaussian Splatting for Articulated Object Reconstruction"
   authors: [Gahye Lee, Gyoonseo Kim, Wonjong Jang, Jooeun Son, Seungyong Lee]

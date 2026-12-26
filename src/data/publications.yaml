@@ -52,7 +52,7 @@
 
 - id: shape-adaptive-ir
   title: Inverse Rendering of Translucent Objects with Shape-Adaptive Importance Sampling
-  authors: [Jooeun Son, Yucheol Jung, Kyungmin Lee, Joo Ho Lee, Seungyong Lee]
+  authors: [Jooeun Son, Yucheol Jung, Gyeongmin Lee, Soongjin Kim, Joo Ho Lee, Seungyong Lee]
   venue: Pacific Graphics 2024 (Conference Track)
   teaser: shape-adaptive-ir.jpg
   links:
